@@ -11,6 +11,11 @@ This repository contains the code for the GISL (Gene regulatory network Inferenc
 ```bash
 python py-tetrad-main/pytetrad/run_continious.py
 ```
+
+**Fast alternative (rough skeleton):** `run_markov_bes.py` is a rough but much faster version of step 1. Instead of running the full FGES forward (edge-adding) phase, which becomes very slow and memory-hungry for thousands of genes, it first estimates an undirected Markov network from the precision matrix (thresholded partial correlations), then prunes and orients it with BES (the backward phase of FGES). Use it when FGES is too slow or runs out of memory; the resulting skeleton is coarser than the FGES one.
+```bash
+python py-tetrad-main/pytetrad/run_markov_bes.py --data <expression.csv> --out <skeleton.csv> --penalty 20
+```
 2. Orient the direction among genes with interventional data. 
 
 ```bash
